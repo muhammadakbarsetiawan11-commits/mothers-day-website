@@ -1,0 +1,18 @@
+body{animation:bg 14s ease infinite}
+@keyframes bg{50%{background-position:100% 100%}}
+@keyframes beat{15%,45%{transform:scale(1.2)}30%{transform:scale(1)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@keyframes rise{to{transform:translateY(-110vh);opacity:0}}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(1.6);opacity:0}}
+@keyframes ripple{to{transform:scale(30);opacity:0}}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+#loader,.bigheart{animation:beat 1.4s infinite}
+.bigheart{font-size:5rem;text-align:center;color:var(--red);text-shadow:0 0 30px var(--p)}
+.glow{text-shadow:0 0 18px var(--s);font-size:2rem;color:var(--a)}
+.reveal{opacity:0;transform:translateY(24px);transition:.8s}
+.reveal.in{opacity:1;transform:none}
+.float{position:fixed;pointer-events:none;z-index:3;opacity:.7}
+.ripple{position:absolute;width:10px;height:10px;border-radius:50%;background:#fff8;animation:ripple .6s forwards;pointer-events:none}
+#love:hover{animation:beat 1s infinite}
+#paper:not([hidden]){animation:up 1s .7s both}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.float{display:none}}
